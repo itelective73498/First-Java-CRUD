@@ -24,7 +24,7 @@ public class MainView extends VerticalLayout {
         this.editor = editor;
         this.grid = new Grid<>(Customer.class);
         this.filter = new TextField();
-        this.addNewBtn = new Button("New customer", VaadinIcon.PLUS.create());
+        this.addNewBtn = new Button("Add new customer", VaadinIcon.PLUS.create());
 
         HorizontalLayout actions = new HorizontalLayout(filter, addNewBtn);
         add(actions, grid, editor);
@@ -33,7 +33,7 @@ public class MainView extends VerticalLayout {
         grid.setColumns("id", "firstName", "lastName");
         grid.getColumnByKey("id").setWidth("50px").setFlexGrow(0);
 
-        filter.setPlaceholder("Filter by last name");
+        filter.setPlaceholder("Search by last name");
         filter.setValueChangeMode(ValueChangeMode.LAZY);
         filter.addValueChangeListener(e -> listCustomers(e.getValue()));
 
